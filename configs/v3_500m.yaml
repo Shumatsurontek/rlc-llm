@@ -1,0 +1,43 @@
+model:
+  vocab_size: 32000
+  d_model: 1024
+  n_layers: 32
+  d_state: 32
+  n_heads: 16
+  attn_window: 256
+  n_experts: 16
+  k_experts: 2
+  n_freq_bands: 8
+  max_seq_len: 2048
+  dropout: 0.1
+  stability_rho: 0.99
+  r_target: 0.7
+
+training:
+  lr: 5e-5
+  lr_min: 1e-6
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 8000
+  max_steps: 500000
+  lr_decay_steps: 500000
+  batch_size: 8
+  grad_accumulation: 16
+  seq_length: 2048
+  lambda_energy: 0.001
+  mu_dissipation: 0.001
+  nu_moe: 0.01
+  log_every: 50
+  eval_every: 5000
+  save_every: 20000
+  checkpoint_dir: checkpoints/v3
+  wandb_project: slm-rlc
+  wandb_offline: true
+
+data:
+  dataset_path: data/pile-streaming
+  tokenizer_path: tokenizer/spm_32k.model
+  num_workers: 8
+  prefetch_factor: 4

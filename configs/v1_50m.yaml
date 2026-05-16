@@ -1,0 +1,43 @@
+model:
+  vocab_size: 32000
+  d_model: 256
+  n_layers: 8
+  d_state: 16
+  n_heads: 8
+  attn_window: 64
+  n_experts: 4
+  k_experts: 1
+  n_freq_bands: 4
+  max_seq_len: 1024
+  dropout: 0.0
+  stability_rho: 0.99
+  r_target: 0.7
+
+training:
+  lr: 3e-4
+  lr_min: 1e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 2000
+  max_steps: 100000
+  lr_decay_steps: 100000
+  batch_size: 32
+  grad_accumulation: 4
+  seq_length: 512
+  lambda_energy: 0.001
+  mu_dissipation: 0.001
+  nu_moe: 0.01
+  log_every: 100
+  eval_every: 1000
+  save_every: 5000
+  checkpoint_dir: checkpoints/v1
+  wandb_project: slm-rlc
+  wandb_offline: true
+
+data:
+  dataset_path: data/wikitext103_train.txt
+  tokenizer_path: tokenizer/spm_32k.model
+  num_workers: 4
+  prefetch_factor: 2
