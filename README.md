@@ -274,7 +274,7 @@ wandb sync wandb/offline-run-*/
 
 ## 10. Notebooks
 
-Le dossier `notebooks/` est actuellement vide. Voici une base recommandée pour l'exploration, le debug et les démos du projet.
+Le dossier `notebooks/` contient des notebooks complets pour l'exploration, le debug, l'evaluation et l'entrainement.
 
 ### 10.1 Notebooks recommandés
 
@@ -295,6 +295,10 @@ Le dossier `notebooks/` est actuellement vide. Voici une base recommandée pour 
   - Analyser les fréquences dominantes des états latents.
   - Visualiser les spectres par couche HRB.
 
+- `notebooks/05_colab_train_v1.ipynb`
+  - Workflow Google Colab (GPU) pour entraînement en conditions réelles.
+  - Setup runtime, install deps, train, eval perplexité et génération.
+
 ### 10.2 Démarrage Jupyter
 
 ```bash
@@ -305,7 +309,17 @@ source .venv/bin/activate
 jupyter lab
 ```
 
-### 10.3 Réutiliser les scripts existants depuis notebook
+### 10.3 Exécution Google Colab
+
+Ouvrir directement le notebook Colab :
+
+```text
+https://colab.research.google.com/github/Shumatsurontek/rlc-llm/blob/main/notebooks/05_colab_train_v1.ipynb
+```
+
+Ce flux est inspiré des notebooks language modeling Hugging Face, puis adapté au pipeline SLM-RLC.
+
+### 10.4 Réutiliser les scripts existants depuis notebook
 
 Chaque notebook peut appeler les scripts CLI déjà présents :
 
@@ -356,7 +370,7 @@ configs/
 scripts/
 └── train.py                    # Entrypoint d'entraînement
 
-notebooks/                      # Notebooks d'exploration (actuellement vide)
+notebooks/                      # Notebooks d'exploration, eval et Colab
 
 tokenizer/
 ├── spm_32k.model               # Tokenizer BPE entraîné
