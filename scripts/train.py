@@ -15,6 +15,10 @@ from pathlib import Path
 # Permet d'importer slm_rlc sans installation
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+
+from dotenv import load_dotenv
+load_dotenv()
+
 import torch
 from omegaconf import OmegaConf
 

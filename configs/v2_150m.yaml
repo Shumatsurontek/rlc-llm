@@ -34,7 +34,7 @@ training:
   save_every: 10000
   checkpoint_dir: checkpoints/v2
   wandb_project: slm-rlc
-  wandb_offline: true
+  wandb_offline: false
 
 data:
   dataset_path: data/pile-streaming
